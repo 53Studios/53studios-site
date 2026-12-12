@@ -544,6 +544,188 @@
   color: var(--ink-soft);
 }
 
+/* ---------- platform macerası ---------- */
+
+.runner-wrap { display: flex; justify-content: center; }
+
+.runner-wrap canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.runner-actions { display: flex; justify-content: center; margin-top: 12px; }
+
+/* ---------- blok sanatı ---------- */
+
+.block-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
+.block-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 6px;
+  background: rgba(58, 52, 84, .06);
+  border-radius: 16px;
+}
+
+.block-cell {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.block-cell:hover { transform: scale(1.08); }
+
+.block-target {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  opacity: .55;
+}
+
+.block-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.block-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(58, 52, 84, .12);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.block-swatch:hover { transform: scale(1.08); }
+.block-swatch.is-active { transform: scale(1.12); box-shadow: 0 0 0 3px var(--ink); }
+
+.block-eraser {
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  font-size: 1rem;
+}
+
+/* ---------- müzik kutusu ---------- */
+
+.piano {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+
+.piano-key {
+  height: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  border: 0;
+  border-radius: 12px 12px 18px 18px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .12);
+  transition: transform .1s ease, filter .1s ease;
+}
+.piano-key:active,
+.piano-key.is-playing {
+  transform: translateY(3px) scaleY(.98);
+  filter: brightness(1.08);
+}
+
+.note-red    { background: #FF6B6B; }
+.note-orange { background: #FF9F43; }
+.note-yellow { background: #F5C518; }
+.note-green  { background: #51CF66; }
+.note-mint   { background: #2E9C83; }
+.note-blue   { background: #4D96FF; }
+.note-lav    { background: #8B6FE0; }
+.note-pink   { background: #F78FB3; }
+
+.melody-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* ---------- labirent ---------- */
+
+.maze-grid {
+  display: grid;
+  gap: 2px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 6px;
+  background: rgba(58, 52, 84, .06);
+  border-radius: 16px;
+}
+
+.maze-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: #fff;
+  font-size: clamp(.6rem, 1.8vw, .95rem);
+}
+.maze-cell.is-wall { background: #C9B6FF; }
+.maze-cell.is-path { background: #FFF9F0; }
+.maze-cell.is-player { background: #D8F6EF; }
+.maze-cell.is-goal { background: #FFF7DF; }
+
+/* ---------- 2048 ---------- */
+
+.grid2048 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 8px;
+  background: rgba(58, 52, 84, .08);
+  border-radius: 18px;
+  touch-action: none;
+}
+
+.tile2048 {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  transition: background .15s ease;
+}
+
+.tile2048.tile-empty { background: rgba(255, 255, 255, .55); }
+
 /* ---------- duyarlı ---------- */
 
 @media (max-width: 1000px) {
@@ -560,4 +742,8 @@
   .reaction-grid { gap: 8px; }
   .simon-pad { font-size: 1.6rem; }
   .dpad { margin-top: 10px; }
+  .piano { grid-template-columns: repeat(4, 1fr); }
+  .piano-key { height: 84px; }
+  .block-grid { max-width: 320px; }
+  .maze-grid { max-width: 340px; }
 }
